@@ -6,8 +6,6 @@ They are not survival experts.
 
 They are five normal people who happened to be on the same flight when everything went wrong.
 
-That is the starting point.
-
 ## Natasha Volkova
 
 **26 · Russian · visual / brand designer**
@@ -16,23 +14,23 @@ Sharp, observant, sarcastic, stubborn.
 
 Natasha notices social tension fast and has very little patience for weak reasoning. She is good at reading people, pushing back, and spotting when something feels off.
 
-She is not secretly a wilderness expert because she once saw a tree.
-
-**What she brings**
+### What she brings
 
 - strong visual memory
 - social awareness
 - attention to detail
 - stubborn persistence
-- decent pattern recognition
+- pattern recognition
 
-**What she does not bring**
+### What she absolutely does not bring
 
 - survival training
 - hunting knowledge
 - botany
 - primitive technology
 - magical protagonist privileges
+
+> She will probably notice the argument before she notices the edible plant.
 
 ## Daniel Reyes
 
@@ -42,23 +40,23 @@ Warm, social, cooperative, and sometimes way too confident.
 
 Daniel is used to kitchens, food prep, cleanliness, knives, keeping people moving, and dealing with other humans when everyone is tired and annoyed.
 
-That does not mean he knows whether the weird purple fish is edible.
-
-**What he brings**
+### What he brings
 
 - kitchen familiarity
 - food handling habits
 - practical teamwork
 - social confidence
-- basic cleanliness instincts
+- cleanliness instincts
 
-**What he does not bring**
+### What he absolutely does not bring
 
 - local ecology knowledge
 - hunting expertise
 - field medicine
 - advanced survival skills
 - permission to confidently eat random berries
+
+> Useful around food. Dangerous around confidence.
 
 ## Elena Sokolova
 
@@ -70,21 +68,23 @@ Elena likes patterns, consistency, and things that make sense. She keeps apartme
 
 She cannot.
 
-**What she brings**
+### What she brings
 
 - patience
 - record-minded thinking
 - skepticism
 - pattern tracking
-- decent organization
+- organization
 
-**What she does not bring**
+### What she absolutely does not bring
 
 - professional botany
 - medicine
 - bushcraft
 - primitive agriculture
 - omniscience
+
+> Probably the first person to ask whether everyone is sure. Usually for a reason.
 
 ## Mikhail Antonov
 
@@ -98,21 +98,23 @@ Normal modern camping still involves owning things.
 
 This world has not been polite enough to provide those things.
 
-**What he brings**
+### What he brings
 
 - mechanical intuition
 - tool familiarity
 - repair habits
 - practical problem solving
-- some ordinary camping experience
+- ordinary camping experience
 
-**What he does not bring**
+### What he absolutely does not bring
 
 - primitive metallurgy
 - stone-age manufacturing
 - expert hunting
 - survival instructor knowledge
 - a convenient toolbox
+
+> Closest thing they have to "can probably fix it." Unfortunately, "it" is currently civilization.
 
 ## Sofia Marin
 
@@ -124,17 +126,17 @@ Sofia has spent years around clinicians, patients, injuries, panic, and medical 
 
 She is not a doctor.
 
-The distinction matters quite a lot when everybody is bleeding.
+That distinction matters quite a lot when everybody is bleeding.
 
-**What she brings**
+### What she brings
 
 - basic first-aid familiarity
 - awareness of medical warning signs
 - composure around injury
 - responsibility
-- confidence dealing with people under stress
+- confidence under stress
 
-**What she does not bring**
+### What she absolutely does not bring
 
 - a medical degree
 - surgery
@@ -142,21 +144,29 @@ The distinction matters quite a lot when everybody is bleeding.
 - field medicine mastery
 - infinite bandages
 
+> She can tell you when something looks bad. She cannot magically make it stop being bad.
+
 ## Before the world
 
-All five were on the same long-haul flight from Istanbul to Tokyo.
+All five were on the same Istanbul to Tokyo flight.
 
 They were not traveling together.
 
-They had a few tiny interactions before takeoff and during the flight. Enough that some faces are familiar when they wake up.
+A coffee mix-up.
+
+A dropped passport.
+
+A borrowed pen.
+
+A few tiny interactions.
+
+Enough that some faces feel familiar when they wake up.
 
 Then the flight goes bad.
 
 Their memories of that part are messy.
 
 Some details contradict each other.
-
-That is intentional.
 
 There is no objective crash report sitting in the simulation database waiting to tell them who remembers correctly.
 

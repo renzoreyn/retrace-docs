@@ -1,109 +1,177 @@
 # Retrace
 
+## The beginning
+
 Five people wake up somewhere that is very much not Earth.
 
-They remember who they are. They remember the flight. They remember normal things like work, family, cities, coffee, airports, and the general inconvenience of being alive.
+They remember their names.
 
-They know absolutely fuck all about the world they just woke up in.
+They remember work, family, airports, coffee, rent, bad sleep, and all the normal little things that made up their old lives.
 
-No map. No local plants. No safe water list. No survival wiki in their heads.
+They do not remember how they got here.
 
-From there, I stop writing the story.
+More importantly, they know absolutely fuck all about where "here" is.
 
-## So what actually happens?
+No map.
 
-The five of them decide what they want to do.
+No safe-water list.
 
-The world decides whether that works.
+No survival wiki sitting in their heads.
 
-That sounds simple, but it changes everything.
+No invisible narrator telling them what the berries do.
 
-If someone thinks a berry is safe, the berry does not magically become safe because an AI said so.
+And that is where I stop writing the story.
 
-If someone lies, the other four do not get a little database notification saying "Daniel has lied."
+## I build the world. They deal with it.
 
-If two groups split up, they can start remembering the same history differently.
-
-If somebody discovers a useful tool and dies before teaching anyone, that technology can just disappear.
-
-That is Retrace.
-
-## It is not five chatbots in a room
-
-The people are AI-driven.
+The five people are AI-driven.
 
 The world is not.
 
-Their decisions come from the model. Physical reality comes from the simulation.
+They decide what they want to try.
 
-```text
-they decide what to try
-        ↓
-the world resolves it
-        ↓
-they see the result
-        ↓
-they remember, learn, argue, or get it completely wrong
-```
+The simulation decides whether reality agrees.
 
-That separation is the whole reason this works.
+If somebody thinks a berry is safe, the berry does not magically become safe because an AI said so.
 
-## What can happen already?
+If somebody lies, nobody gets a database notification saying:
 
-Retrace currently supports things like:
+`Daniel lied.`
 
-- hunger, thirst, fatigue, injury, illness, recovery, and death
-- weather, seasons, ecology, resource depletion, and wildlife pressure
-- food spoiling because apparently meat is not immortal
-- dirty water, boiling, hygiene, waste, and infections
-- pregnancy, birth, infants, children, aging, and generations
-- teaching, learning, forgetting, and knowledge dying with people
-- friendships, distrust, promises, arguments, gossip, lying, and apologies
-- ownership that exists because people believe something is theirs, not because I hardcoded an owner field
+If somebody invents something useful and dies before teaching it, that knowledge can just disappear.
+
+That separation is the whole project.
+
+## The loop
+
+### 01 · They notice something
+
+A sound. Hunger. Smoke. Somebody looking suspicious. A weird plant. A broken tool. A person who did not come back.
+
+### 02 · They decide what to do
+
+The model chooses intent based on what that person actually knows, remembers, believes, wants, fears, and misunderstands.
+
+### 03 · Reality answers
+
+The deterministic world resolves the action.
+
+Sometimes it works.
+
+Sometimes it fails.
+
+Sometimes it works badly enough that failing would have been nicer.
+
+### 04 · They live with it
+
+They remember.
+
+They learn.
+
+They blame somebody.
+
+They teach somebody else.
+
+They get it wrong.
+
+And history keeps moving.
+
+## What can go wrong?
+
+### They can be confidently wrong
+
+An agent can believe unsafe water is fine.
+
+Reality does not care.
+
+### Knowledge can die
+
+If the only person who knows how to make a tool dies before teaching it, the technology can disappear.
+
+### History can split
+
+Two groups can live through the same event and slowly end up telling completely different versions of what happened.
+
+### Children know nothing for free
+
+They inherit biology.
+
+Not memories.
+
+Not technology.
+
+Not place names.
+
+Not a fucking wiki.
+
+### The world remembers too
+
+Resources get depleted.
+
+Water gets contaminated.
+
+Food rots.
+
+Bodies remain.
+
+Structures decay.
+
+Bad decisions leave scars even after the people who made them are dead.
+
+## What exists already?
+
+Retrace currently simulates:
+
+- survival needs, injury, illness, recovery, aging, and death
+- pregnancy, birth, infants, children, caregiving, and generations
+- weather, seasons, ecology, wildlife pressure, and resource depletion
+- food spoilage, preservation, sanitation, dirty water, and infection
+- friendships, distrust, promises, gossip, lying, conflict, and apologies
+- subjective ownership, permission, influence, and social expectations
 - camps and settlements that form because people actually keep living there
-- tools made from real local materials with different properties
-- experimentation, failed attempts, better designs, worse copies, repairs, and technological lineage
-- groups becoming isolated enough to develop different knowledge
-- a full observer log so I can later figure out why somebody made a catastrophically stupid decision forty years ago
+- physical materials with local variation
+- tools, wear, repair, experiments, failed copies, teaching, and technological lineage
+- knowledge that can split between isolated groups
+- observer logs that let me reconstruct what the hell happened decades later
 
-## What I refuse to fake
+## Things I refuse to fake
 
-I do not want the simulation doing this:
+There is no:
 
 ```text
-population reached 20
+population > 20
 government unlocked
 ```
 
-or this:
+There is no:
 
 ```text
 somebody invented tool
 everyone now knows tool
 ```
 
-or this:
+There is no:
 
 ```text
 child born
-child knows everything parents know
+child inherits database
 ```
 
-If something is social, cultural, historical, or technological, people have to actually make it happen.
+If something is social, cultural, historical, or technological, the people have to actually make it happen.
 
 That includes mistakes.
 
 Especially mistakes.
 
-## Where Cardinal fits
+## Cardinal came first
 
-Retrace is the successor to **Cardinal**.
+Cardinal was the first serious attempt at this experiment.
 
-Cardinal was the first serious attempt at this idea. Autonomous agents, a procedural world, ecology, memory, survival, all that good shit.
+Autonomous agents. Procedural world. Ecology. Memory. Survival.
 
 One of the early runs nearly starved everybody to death immediately.
 
-Useful.
+Useful failure.
 
 It proved the idea was worth rebuilding properly.
 
@@ -115,14 +183,20 @@ Retrace asks:
 
 > If the world never bends reality for them, what kind of history do they make anyway?
 
-## Where it is now
+## Next
 
-The simulation has the core systems for survival, generations, social life, ecology, disease, tools, technology, and long-term audit history.
+The next major system is externalized knowledge.
 
-The next big step is **externalized knowledge**.
+Markings.
 
-That means markings, maps, records, symbols, and eventually literacy.
+Maps.
+
+Records.
+
+Symbols.
+
+Eventually literacy.
 
 Basically, the moment knowledge can survive after the person who knew it is dead.
 
-That is where this gets really fucking interesting.
+That is where this starts getting really fucking interesting.
