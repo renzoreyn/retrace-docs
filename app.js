@@ -7,28 +7,89 @@ const controls = [...document.querySelectorAll("[data-doc]")];
 marked.setOptions({ gfm: true, breaks: false });
 
 const routeFor = (file) => ({
-  "README.md": "readme",
+  "README.md": "overview",
+  "FOUNDERS.md": "founders",
   "CHANGELOG.md": "changelog",
   "DEVLOG.md": "devlog"
-}[file] || "readme");
+}[file] || "overview");
 
 const fileForRoute = () => {
-  if (location.hash === "#changelog") return "CHANGELOG.md";
-  if (location.hash === "#devlog") return "DEVLOG.md";
+  if (location.hash.startsWith("#founders")) return "FOUNDERS.md";
+  if (location.hash.startsWith("#changelog")) return "CHANGELOG.md";
+  if (location.hash.startsWith("#devlog")) return "DEVLOG.md";
   return "README.md";
 };
 
 function slugify(text) {
-  return text
-    .toLowerCase()
-    .trim()
+  return text.toLowerCase().trim()
     .replace(/<[^>]*>/g, "")
-    .replace(/[^\w\s-]/g, "")
-    .replace(/\s+/g, "-");
+    .replace(/[^\w\s.-]/g, "")
+    .replace(/\s+/g, "-")
+    .replace(/\./g, "-");
 }
 
 function setActive(file) {
   controls.forEach(el => el.classList.toggle("active", el.dataset.doc === file));
+}
+
+function wrapSections(selector, className) {
+  const headings = [...content.querySelectorAll(selector)];
+  headings.forEach(heading => {
+    if (heading.closest(`.${className}`)) return;
+    const wrap = document.createElement("section");
+    wrap.className = className;
+    heading.parentNode.insertBefore(wrap, heading);
+    let node = heading;
+    while (node) {
+      const next = node.nextSibling;
+      if (node !== heading && node.nodeType === 1 && node.matches(selector)) break;
+      if (
+        node !== heading &&
+        node.nodeType === 1 &&
+        heading.tagName === "H3" &&
+        (node.tagName === "H2" || node.tagName === "H3")
+      ) break;
+      if (
+        node !== heading &&
+        node.nodeType === 1 &&
+        heading.tagName === "H2" &&
+        node.tagName === "H2"
+      ) break;
+      wrap.appendChild(node);
+      node = next;
+    }
+  });
+}
+
+function enhanceView(file) {
+  content.dataset.view = routeFor(file);
+
+  if (file === "FOUNDERS.md") {
+    const intro = [...content.children].filter(el => el.tagName === "H1" || el.tagName === "P");
+    wrapSections("h2", "founder-card");
+  }
+
+  if (file === "CHANGELOG.md") {
+    wrapSections("h3", "release-card");
+
+    const eras = [...content.querySelectorAll(":scope > h2")];
+    if (eras.length) {
+      const jump = document.createElement("div");
+      jump.className = "version-jump";
+
+      eras.forEach(h => {
+        const id = h.id || slugify(h.textContent);
+        h.id = id;
+        const a = document.createElement("a");
+        a.href = `#${id}`;
+        a.textContent = h.textContent.split("·")[0].trim();
+        jump.appendChild(a);
+      });
+
+      const first = content.querySelector("h1");
+      if (first) first.insertAdjacentElement("afterend", jump);
+    }
+  }
 }
 
 function buildToc() {
@@ -60,39 +121,34 @@ function buildToc() {
 async function loadDoc(file, push = true) {
   setActive(file);
   mobileSheet.classList.remove("open");
-  menuButton.setAttribute("aria-expanded", "false");
-  menuButton.innerHTML = '<i class="ph ph-list"></i>';
+  menuButton?.setAttribute("aria-expanded", "false");
+  if (menuButton) menuButton.innerHTML = '<i class="ph ph-list"></i>';
 
-  content.innerHTML = `
-    <div class="loading">
-      <span></span><span></span><span></span>
-    </div>
-  `;
+  content.innerHTML = `<div class="loading"><span></span><span></span><span></span></div>`;
 
   try {
     const response = await fetch(`./${file}?v=${Date.now()}`);
     if (!response.ok) throw new Error(`could not load ${file}`);
+    content.innerHTML = marked.parse(await response.text());
 
-    const markdown = await response.text();
-    content.innerHTML = marked.parse(markdown);
+    enhanceView(file);
     buildToc();
 
-    if (push) {
-      history.pushState({ file }, "", `#${routeFor(file)}`);
-    }
+    if (push) history.pushState({ file }, "", `#${routeFor(file)}`);
 
     gsap.fromTo(
       content.children,
-      { opacity: 0, y: 10 },
-      { opacity: 1, y: 0, duration: .38, stagger: .018, ease: "power2.out" }
+      { opacity: 0, y: 9 },
+      { opacity: 1, y: 0, duration: .34, stagger: .016, ease: "power2.out" }
     );
 
-    window.scrollTo({ top: document.querySelector(".section-shell").offsetTop - 70, behavior: "smooth" });
+    const section = document.querySelector(".section-shell");
+    window.scrollTo({ top: section.offsetTop - 70, behavior: "smooth" });
   } catch (err) {
     content.innerHTML = `
       <h1>well, shit.</h1>
       <p>${err.message}.</p>
-      <p>If you're opening this straight from disk, use any static server. Browsers hate local fetches because apparently joy is illegal.</p>
+      <p>If you opened this straight from disk, use a static server. Browsers apparently hate fun.</p>
     `;
   }
 }
@@ -104,29 +160,19 @@ controls.forEach(control => {
   });
 });
 
-menuButton.addEventListener("click", () => {
+menuButton?.addEventListener("click", () => {
   const open = !mobileSheet.classList.contains("open");
   mobileSheet.classList.toggle("open", open);
   menuButton.setAttribute("aria-expanded", String(open));
-  menuButton.innerHTML = open
-    ? '<i class="ph ph-x"></i>'
-    : '<i class="ph ph-list"></i>';
-
-  if (open) {
-    gsap.fromTo(
-      ".sheet-item",
-      { opacity: 0, y: -5 },
-      { opacity: 1, y: 0, duration: .25, stagger: .035, ease: "power2.out" }
-    );
-  }
+  menuButton.innerHTML = open ? '<i class="ph ph-x"></i>' : '<i class="ph ph-list"></i>';
 });
 
 window.addEventListener("popstate", () => loadDoc(fileForRoute(), false));
 
 loadDoc(fileForRoute(), false);
 
-gsap.from(".hero-mark", { opacity: 0, scale: .9, duration: .5, ease: "power2.out" });
-gsap.from(".hero .eyebrow", { opacity: 0, y: 8, duration: .4, delay: .08 });
-gsap.from(".hero h1", { opacity: 0, y: 18, duration: .58, delay: .12, ease: "power3.out" });
-gsap.from(".hero-copy", { opacity: 0, y: 12, duration: .45, delay: .2 });
-gsap.from(".hero-meta > div", { opacity: 0, y: 8, duration: .35, stagger: .06, delay: .28 });
+gsap.from(".hero-mark", { opacity: 0, scale: .92, duration: .45 });
+gsap.from(".hero .eyebrow", { opacity: 0, y: 7, duration: .35, delay: .06 });
+gsap.from(".hero h1", { opacity: 0, y: 16, duration: .5, delay: .1, ease: "power3.out" });
+gsap.from(".hero-copy", { opacity: 0, y: 10, duration: .38, delay: .18 });
+gsap.from(".hero-actions", { opacity: 0, y: 8, duration: .35, delay: .24 });

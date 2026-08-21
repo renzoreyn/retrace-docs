@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0a0c0e">
-  <meta name="description" content="Retrace is an autonomous civilization sim. Five people, no rescue, no scripted story.">
+  <meta name="theme-color" content="#090b0d">
+  <meta name="description" content="Retrace. Five people, no rescue, no scripted story.">
   <title>Retrace</title>
 
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png">
@@ -15,7 +15,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -23,11 +22,11 @@
   <div class="ambient ambient-b"></div>
 
   <header class="site-header">
-    <a class="brand" href="#readme" data-doc="README.md" aria-label="Retrace home">
+    <a class="brand" href="#overview" data-doc="README.md">
       <img src="./assets/logo-mark.png" alt="" class="brand-logo">
       <div class="brand-copy">
         <strong>Retrace</strong>
-        <span>civilization sim</span>
+        <span>civilization experiment</span>
       </div>
     </a>
 
@@ -35,79 +34,45 @@
       <i class="ph ph-list"></i>
     </button>
 
-    <nav class="desktop-nav" aria-label="Primary">
-      <button data-doc="README.md" class="nav-item active">
-        <i class="ph ph-house-simple"></i>
-        Overview
-      </button>
-      <button data-doc="CHANGELOG.md" class="nav-item">
-        <i class="ph ph-git-branch"></i>
-        Changelog
-      </button>
-      <button data-doc="DEVLOG.md" class="nav-item">
-        <i class="ph ph-note-pencil"></i>
-        Devlog
-      </button>
+    <nav class="desktop-nav">
+      <button data-doc="README.md" class="nav-item active"><i class="ph ph-house-simple"></i> Overview</button>
+      <button data-doc="FOUNDERS.md" class="nav-item"><i class="ph ph-users-three"></i> Founders</button>
+      <button data-doc="CHANGELOG.md" class="nav-item"><i class="ph ph-git-branch"></i> Changelog</button>
+      <button data-doc="DEVLOG.md" class="nav-item"><i class="ph ph-note-pencil"></i> Devlog</button>
     </nav>
   </header>
 
-  <nav class="mobile-sheet" id="mobile-sheet" aria-label="Mobile navigation">
-    <button data-doc="README.md" class="sheet-item active">
-      <span><i class="ph ph-house-simple"></i> Overview</span>
-      <i class="ph ph-arrow-right"></i>
-    </button>
-    <button data-doc="CHANGELOG.md" class="sheet-item">
-      <span><i class="ph ph-git-branch"></i> Changelog</span>
-      <i class="ph ph-arrow-right"></i>
-    </button>
-    <button data-doc="DEVLOG.md" class="sheet-item">
-      <span><i class="ph ph-note-pencil"></i> Devlog</span>
-      <i class="ph ph-arrow-right"></i>
-    </button>
+  <nav class="mobile-sheet" id="mobile-sheet">
+    <button data-doc="README.md" class="sheet-item active"><span><i class="ph ph-house-simple"></i> Overview</span><i class="ph ph-arrow-right"></i></button>
+    <button data-doc="FOUNDERS.md" class="sheet-item"><span><i class="ph ph-users-three"></i> Founders</span><i class="ph ph-arrow-right"></i></button>
+    <button data-doc="CHANGELOG.md" class="sheet-item"><span><i class="ph ph-git-branch"></i> Changelog</span><i class="ph ph-arrow-right"></i></button>
+    <button data-doc="DEVLOG.md" class="sheet-item"><span><i class="ph ph-note-pencil"></i> Devlog</span><i class="ph ph-arrow-right"></i></button>
   </nav>
 
   <main>
     <section class="hero">
-      <div class="hero-mark">
-        <img src="./assets/logo-mark.png" alt="Retrace logo">
-      </div>
-
-      <p class="eyebrow">CURRENT EXPERIMENT</p>
+      <div class="hero-mark"><img src="./assets/logo-mark.png" alt="Retrace logo"></div>
+      <p class="eyebrow">AN AUTONOMOUS CIVILIZATION EXPERIMENT</p>
       <h1>Five people.<br><span>No rescue.</span></h1>
+      <p class="hero-copy">I build the world. They deal with it.</p>
 
-      <p class="hero-copy">
-        I build the world. They deal with it.
-        No scripted plot, no omniscient AI, no magic "the model said it so reality agrees" bullshit.
-      </p>
-
-      <div class="hero-meta">
-        <div>
-          <span>STATUS</span>
-          <strong><i class="status-dot"></i> building</strong>
-        </div>
-        <div>
-          <span>LINEAGE</span>
-          <strong>Cardinal → Retrace</strong>
-        </div>
-        <div>
-          <span>PHASE</span>
-          <strong>7D</strong>
-        </div>
+      <div class="hero-actions">
+        <button data-doc="README.md" class="hero-button primary">What is this?</button>
+        <button data-doc="FOUNDERS.md" class="hero-button">Meet the five</button>
       </div>
     </section>
 
     <section class="section-shell">
-      <div class="section-tabs" id="section-tabs">
+      <div class="section-tabs">
         <button data-doc="README.md" class="tab active">Overview</button>
+        <button data-doc="FOUNDERS.md" class="tab">Founders</button>
         <button data-doc="CHANGELOG.md" class="tab">Changelog</button>
         <button data-doc="DEVLOG.md" class="tab">Devlog</button>
       </div>
 
       <div class="reader-layout">
         <article class="reader" id="content">
-          <div class="loading">
-            <span></span><span></span><span></span>
-          </div>
+          <div class="loading"><span></span><span></span><span></span></div>
         </article>
 
         <aside class="toc">
@@ -123,7 +88,7 @@
   <footer class="site-footer">
     <img src="./assets/logo-mark.png" alt="" class="footer-logo">
     <p>Retrace. Successor to Cardinal.</p>
-    <p class="footer-small">built to see what happens when the story stops being mine.</p>
+    <p class="footer-small">I build the rules. They make the mess.</p>
   </footer>
 
   <script src="https://unpkg.com/@phosphor-icons/web"></script>

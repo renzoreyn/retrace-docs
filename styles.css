@@ -536,3 +536,152 @@ main {
   .footer-logo { margin: 0; }
   .footer-small { justify-self: end; }
 }
+
+
+.hero-actions {
+  margin-top: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.hero-button {
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: rgba(255,255,255,.025);
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+.hero-button.primary {
+  background: #dfe5ea;
+  color: #101316;
+  border-color: #dfe5ea;
+  font-weight: 600;
+}
+.hero-button:hover { transform: translateY(-1px); }
+
+.reader > p:first-of-type {
+  font-size: 17px;
+  line-height: 1.72;
+  color: #c6ccd2;
+}
+
+.reader h2 {
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.reader h2:first-of-type {
+  border-top: 0;
+}
+
+.release-card {
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.018);
+  border-radius: 14px;
+  padding: 18px;
+  margin: 14px 0;
+}
+
+.release-card h3 {
+  margin-top: 0;
+  font-size: 17px;
+}
+
+.release-card p:last-child,
+.founder-card p:last-child {
+  margin-bottom: 0;
+}
+
+.release-era {
+  margin-top: 46px;
+}
+
+.founder-card {
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.025), rgba(255,255,255,.012));
+  border-radius: 16px;
+  padding: 20px;
+  margin: 16px 0;
+}
+
+.founder-card h2 {
+  border: 0;
+  padding: 0;
+  margin-top: 0;
+  font-size: 25px;
+}
+
+.founder-card > p:first-of-type {
+  color: var(--dim);
+  font-family: "Geist Mono", monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.reader[data-view="founders"] {
+  display: grid;
+  gap: 12px;
+}
+
+.reader[data-view="founders"] > h1,
+.reader[data-view="founders"] > p {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 720px) {
+  .reader[data-view="founders"] {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.reader[data-view="changelog"] h2 {
+  margin-top: 50px;
+  font-size: 20px;
+  color: #dce1e5;
+}
+
+.reader[data-view="changelog"] h3 {
+  font-family: "Geist Mono", monospace;
+  font-size: 13px;
+  letter-spacing: -.02em;
+  color: #e6eaed;
+}
+
+.reader[data-view="changelog"] .release-card p,
+.reader[data-view="changelog"] .release-card li {
+  font-size: 13px;
+  line-height: 1.68;
+}
+
+.reader[data-view="changelog"] .release-card strong {
+  color: #d7dde2;
+}
+
+.version-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0 0 28px;
+}
+
+.version-jump a {
+  text-decoration: none;
+  padding: 6px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.02);
+  font-family: "Geist Mono", monospace;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.version-jump a:hover {
+  border-color: var(--line-strong);
+  color: var(--text);
+}

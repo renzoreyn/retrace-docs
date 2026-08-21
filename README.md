@@ -1,140 +1,111 @@
 # Retrace
 
-I wanted to see what happens if you stop writing the story and just build the world properly.
+Five people wake up somewhere that is very much not Earth.
 
-So that is basically Retrace.
+They remember who they are. They remember the flight. They remember normal things like work, family, cities, coffee, airports, and the general inconvenience of being alive.
 
-Five ordinary people wake up somewhere that is very much not Earth. They remember their old lives, they remember the flight, and they remember being normal people with normal jobs.
+They know absolutely fuck all about the world they just woke up in.
 
-They know absolutely fuck all about where they are now.
+No map. No local plants. No safe water list. No survival wiki in their heads.
 
-No map. No local plants. No safe-water list. No survival wiki magically installed in their heads.
+From there, I stop writing the story.
 
-The AI decides what each person wants to try.
+## So what actually happens?
 
-The simulation decides what actually happens.
+The five of them decide what they want to do.
 
-That distinction is the whole project.
+The world decides whether that works.
 
-## The rule that matters
+That sounds simple, but it changes everything.
 
-```text
-AI chooses intent
-        ↓
-world resolves reality
-        ↓
-objective outcome
-        ↓
-perception, memory, belief
-```
+If someone thinks a berry is safe, the berry does not magically become safe because an AI said so.
 
-If Daniel says a mushroom is safe, cool.
+If someone lies, the other four do not get a little database notification saying "Daniel has lied."
 
-The mushroom does not care.
+If two groups split up, they can start remembering the same history differently.
 
-## What is already in here
+If somebody discovers a useful tool and dies before teaching anyone, that technology can just disappear.
 
-- 5 persistent autonomous survivors
-- Individual memories, beliefs, personalities, and relationships
-- Objective world truth separated from subjective knowledge
-- Hunger, thirst, fatigue, injuries, illness, hygiene, aging, and death
-- Pregnancy, birth, infants, children, adolescence, and adulthood
-- Caregiving, attachment, kinship, and generational continuity
-- Children learning by watching, helping, being taught, and actually doing things
-- Seasonal ecology and a 96-day local year
-- Resource depletion and recovery
-- Wildlife pressure
-- Food spoilage, cooking, smoking, drying, and storage
-- Water contamination, carrying, boiling, and consumption
-- Gastrointestinal illness, respiratory spread, and wound infection
-- Remains, burial, clothing condition, structure decay
-- Trust, promises, requests, conflict, apologies, gossip, lying
-- Subjective ownership and permission
-- Emergent influence instead of hardcoded leaders
-- Camps and settlements inferred from actual behavior
-- Material-specific crafting
-- Tool wear, repair, maintenance, and performance
-- Experimentation, failed attempts, design lineage, teaching, copying, reverse engineering
-- Technology that can improve, diverge, disappear, or come back
-- WORLD diagnostics for objective observer truth
-- Per-agent views that only show what that person actually knows
-- Run exports, yearly snapshots, causal event links, cognition logs, anomaly checks
+That is Retrace.
 
-## Things I refuse to fake
+## It is not five chatbots in a room
 
-There is no `if population > 20: createGovernment()`.
+The people are AI-driven.
 
-There is no tech tree.
+The world is not.
 
-There is no global ownership table telling everyone who owns the axe.
-
-There is no "religion unlocked".
-
-There is no reason a child should know a place name unless somebody taught them.
-
-There is no reason a person in another settlement should know someone gave birth unless the news actually gets there.
-
-Basically, if something is supposed to be social, cultural, historical, or technological, I want it to exist because people did the work to make it exist.
-
-Not because I spawned the concept into the database.
-
-## The founders
-
-The first five are:
-
-- Natasha Volkova
-- Daniel Reyes
-- Elena Sokolova
-- Mikhail Antonov
-- Sofia Marin
-
-They all came from the same Istanbul to Tokyo flight.
-
-They were not a friend group.
-
-Some had tiny airport or flight interactions. Some recognized each other. Some barely did.
-
-Then the flight went bad.
-
-What exactly happened during the crash is not objective simulation canon. They each remember fragments, and some of those fragments contradict each other.
-
-The world starts when they wake up.
-
-No wreckage. No luggage. No explanation.
-
-Good luck, idiots.
-
-## Time
-
-Retrace runs on a local biological calendar:
+Their decisions come from the model. Physical reality comes from the simulation.
 
 ```text
-1 sim hour = 1 real minute
-1 sim day = 24 real minutes
-1 local year = 96 sim days
-4 seasons = 24 days each
-1 local year = 38h 24m real time
+they decide what to try
+        ↓
+the world resolves it
+        ↓
+they see the result
+        ↓
+they remember, learn, argue, or get it completely wrong
 ```
 
-The engine knows that.
+That separation is the whole reason this works.
 
-They do not.
+## What can happen already?
 
-If they want weeks, months, year names, holidays, calendars, or some cursed little stone clock system, they have to invent it themselves.
+Retrace currently supports things like:
 
-## Cardinal
+- hunger, thirst, fatigue, injury, illness, recovery, and death
+- weather, seasons, ecology, resource depletion, and wildlife pressure
+- food spoiling because apparently meat is not immortal
+- dirty water, boiling, hygiene, waste, and infections
+- pregnancy, birth, infants, children, aging, and generations
+- teaching, learning, forgetting, and knowledge dying with people
+- friendships, distrust, promises, arguments, gossip, lying, and apologies
+- ownership that exists because people believe something is theirs, not because I hardcoded an owner field
+- camps and settlements that form because people actually keep living there
+- tools made from real local materials with different properties
+- experimentation, failed attempts, better designs, worse copies, repairs, and technological lineage
+- groups becoming isolated enough to develop different knowledge
+- a full observer log so I can later figure out why somebody made a catastrophically stupid decision forty years ago
 
-Retrace is the successor to Cardinal.
+## What I refuse to fake
 
-Cardinal was the first proper attempt at this idea. Big procedural world, autonomous agents, ecology, memory, survival, all that good shit.
+I do not want the simulation doing this:
 
-One of the early runs nearly starved everybody immediately.
+```text
+population reached 20
+government unlocked
+```
 
-Which was useful.
+or this:
 
-Cardinal proved the idea was worth chasing, but also made it painfully obvious where the first architecture cheated, blurred knowledge boundaries, or just was not strict enough.
+```text
+somebody invented tool
+everyone now knows tool
+```
 
-So I rebuilt the experiment.
+or this:
+
+```text
+child born
+child knows everything parents know
+```
+
+If something is social, cultural, historical, or technological, people have to actually make it happen.
+
+That includes mistakes.
+
+Especially mistakes.
+
+## Where Cardinal fits
+
+Retrace is the successor to **Cardinal**.
+
+Cardinal was the first serious attempt at this idea. Autonomous agents, a procedural world, ecology, memory, survival, all that good shit.
+
+One of the early runs nearly starved everybody to death immediately.
+
+Useful.
+
+It proved the idea was worth rebuilding properly.
 
 Cardinal asked:
 
@@ -144,26 +115,14 @@ Retrace asks:
 
 > If the world never bends reality for them, what kind of history do they make anyway?
 
-## Stack
+## Where it is now
 
-- Next.js
-- TypeScript
-- Cloudflare Workers
-- Durable Objects
-- SQLite
-- OpenRouter
-- Hermes 4 70B
-- Tailwind
-- shadcn/ui
+The simulation has the core systems for survival, generations, social life, ecology, disease, tools, technology, and long-term audit history.
 
-## What is next
+The next big step is **externalized knowledge**.
 
-Before the next big feature phase, I am cleaning up the resolver and runtime so future-me does not have to maintain a thousand-line function written by a sleep-deprived goblin.
+That means markings, maps, records, symbols, and eventually literacy.
 
-After that comes externalized knowledge.
+Basically, the moment knowledge can survive after the person who knew it is dead.
 
-Markings. Maps. Records. Symbols. Literacy.
-
-The point where information can survive after the person who knew it is dead.
-
-That is where this starts getting really interesting.
+That is where this gets really fucking interesting.

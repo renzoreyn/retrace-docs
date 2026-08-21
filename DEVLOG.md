@@ -1,33 +1,29 @@
 # Devlog
 
-This part starts when the world starts running for real.
+This page is for the part I actually care about.
 
-Not patch notes.
+Not features.
 
-Not feature lists.
+Results.
 
-Actual results.
+Once the first proper long-running world starts, this is where I will write down what actually happened.
 
-The plan is to use this page for things like:
+Things like:
 
-- who survived the first week
-- which stupid mistake nearly killed everybody
-- what the first settlement looked like
-- who actually became influential
-- what knowledge got lost
-- what the first generation taught the second
-- whether two groups started telling different versions of the same history
-- which technology showed up first
-- which technology disappeared
+- who survived
+- who absolutely should not have survived
+- the first settlement
+- the first major argument
+- the first child
+- the first technology nobody expected
+- the first technology everybody forgot
+- when two groups started remembering history differently
+- who became influential without ever being called a leader
 - what people believed happened versus what objectively happened
-- screenshots, timelines, charts, weird incidents, and whatever else the run gives me
-
-Basically:
-
-> I built the rules. This is where I write down what the idiots did with them.
+- whatever weird little culture these idiots accidentally invent
 
 ## Run 001
 
-_Not started yet._
+**Status:** not started yet
 
-When the first proper long-run experiment begins, this is where the suffering goes.
+When the world starts running for real, the suffering goes here.
