@@ -17,19 +17,12 @@ const routeFor = (file) => ({
 }[file] || "overview");
 
 const fileForRoute = () => {
-  if (location.hash.startsWith("#founders")) return "FOUNDERS.md";
-  if (location.hash.startsWith("#changelog")) return "CHANGELOG.md";
-  if (location.hash.startsWith("#devlog")) return "DEVLOG.md";
+  const h = location.hash;
+  if (h === "#founders") return "FOUNDERS.md";
+  if (h === "#changelog") return "CHANGELOG.md";
+  if (h === "#devlog") return "DEVLOG.md";
   return "README.md";
 };
-
-function slugify(text) {
-  return text.toLowerCase().trim()
-    .replace(/<[^>]*>/g, "")
-    .replace(/[^\w\s.-]/g, "")
-    .replace(/\s+/g, "-")
-    .replace(/\./g, "-");
-}
 
 function setActive(file) {
   controls.forEach(el => el.classList.toggle("active", el.dataset.doc === file));
@@ -53,17 +46,14 @@ function openModalFromNodes(nodes) {
   modal.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
 
-  gsap.to(modal, { opacity: 1, duration: .2, ease: "power2.out" });
-  gsap.fromTo(".modal-panel",
-    { y: 34 },
-    { y: 0, duration: .32, ease: "power3.out" }
-  );
+  gsap.to(modal, { opacity: 1, duration: .18 });
+  gsap.fromTo(".modal-panel", { y: 28 }, { y: 0, duration: .28, ease: "power3.out" });
 }
 
 function closeModal() {
   gsap.to(modal, {
     opacity: 0,
-    duration: .18,
+    duration: .16,
     onComplete: () => {
       modal.classList.remove("open");
       modal.setAttribute("aria-hidden", "true");
@@ -73,87 +63,22 @@ function closeModal() {
 }
 
 modalClose.addEventListener("click", closeModal);
-modal.addEventListener("click", e => {
-  if (e.target === modal) closeModal();
-});
+modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
 window.addEventListener("keydown", e => {
   if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
 });
 
-function enhanceOverview() {
-  const headings = [...content.querySelectorAll("h2")];
-
-  headings.forEach(h2 => {
-    const text = h2.textContent.trim();
-
-    if (text === "The loop") {
-      const h3s = [];
-      let n = h2.nextElementSibling;
-      while (n && n.tagName !== "H2") {
-        if (n.tagName === "H3") h3s.push(n);
-        n = n.nextElementSibling;
-      }
-
-      const stack = document.createElement("div");
-      stack.className = "story-stack";
-
-      h3s.forEach((h3, index) => {
-        const nodes = collectSection(h3, ["H2", "H3"]);
-        const card = document.createElement("div");
-        card.className = "story-card";
-        card.innerHTML = `<span class="story-number">0${index + 1}</span>`;
-        nodes.forEach(node => card.appendChild(node.cloneNode(true)));
-        stack.appendChild(card);
-        nodes.forEach(node => node.remove());
-      });
-
-      h2.insertAdjacentElement("afterend", stack);
-    }
-
-    if (text === "What can go wrong?") {
-      const h3s = [];
-      let n = h2.nextElementSibling;
-      while (n && n.tagName !== "H2") {
-        if (n.tagName === "H3") h3s.push(n);
-        n = n.nextElementSibling;
-      }
-
-      const grid = document.createElement("div");
-      grid.className = "problem-grid";
-      h3s.forEach(h3 => {
-        const nodes = collectSection(h3, ["H2", "H3"]);
-        const card = document.createElement("div");
-        card.className = "problem-card";
-        nodes.forEach(node => card.appendChild(node.cloneNode(true)));
-        grid.appendChild(card);
-        nodes.forEach(node => node.remove());
-      });
-      h2.insertAdjacentElement("afterend", grid);
-    }
-  });
-
-  const impact = document.createElement("div");
-  impact.className = "impact-strip";
-  impact.innerHTML = `
-    <div class="impact-row"><span>THE AI</span><strong>chooses what people try to do</strong></div>
-    <div class="impact-row"><span>THE WORLD</span><strong>decides what actually happens</strong></div>
-    <div class="impact-row"><span>THE PEOPLE</span><strong>remember whatever version of that they experienced</strong></div>
-  `;
-  const firstRule = [...content.querySelectorAll("h2")].find(h => h.textContent.includes("I build the world"));
-  if (firstRule) firstRule.insertAdjacentElement("afterend", impact);
-}
-
 function enhanceFounders() {
   const h2s = [...content.querySelectorAll("h2")];
+  const founderHeadings = h2s.filter(h => h.textContent !== "Before they woke up");
   const grid = document.createElement("div");
   grid.className = "founder-grid";
 
-  const founders = h2s.filter(h => h.textContent !== "Before the world");
-
-  founders.forEach((h2, index) => {
+  founderHeadings.forEach((h2, index) => {
     const nodes = collectSection(h2, ["H2"]);
-    const firstP = nodes.find(n => n.nodeType === 1 && n.tagName === "P");
-    const quote = nodes.find(n => n.nodeType === 1 && n.tagName === "BLOCKQUOTE");
+    const meta = nodes.find(n => n.nodeType === 1 && n.tagName === "P");
+    const bodyPs = nodes.filter(n => n.nodeType === 1 && n.tagName === "P").slice(1);
+    const hook = bodyPs[0]?.textContent || "";
 
     const tile = document.createElement("button");
     tile.className = "founder-tile";
@@ -164,11 +89,10 @@ function enhanceFounders() {
       </div>
       <div>
         <h3 class="founder-name">${h2.textContent}</h3>
-        <p class="founder-meta">${firstP ? firstP.textContent : ""}</p>
-        <p class="founder-quote">${quote ? quote.textContent.trim() : ""}</p>
+        <p class="founder-meta">${meta ? meta.textContent : ""}</p>
+        <p class="founder-quote">${hook}</p>
       </div>
     `;
-
     tile.addEventListener("click", () => openModalFromNodes(nodes));
     grid.appendChild(tile);
     nodes.forEach(n => n.remove());
@@ -182,97 +106,114 @@ function enhanceFounders() {
   insertAfter.insertAdjacentElement("afterend", grid);
 }
 
-function eraFor(version) {
-  if (version.startsWith("0.5")) return "0.5.x · Technology and engine";
-  if (version.startsWith("0.4")) return "0.4.x · Social life";
-  if (version.startsWith("0.3")) return "0.3.x · World consequences";
-  if (version.startsWith("0.2")) return "0.2.x · Generations";
-  if (version.startsWith("0.1")) return "0.1.x · Foundations";
-  return "Before Retrace";
+function getEraInfo(version) {
+  const map = {
+    "0.5.x": ["Technology and engine", "Tools became physical, history became inspectable, and the runtime finally stopped being a maintenance hazard."],
+    "0.4.x": ["Social life", "Promises, possession, influence, settlements, conflict, and social knowledge became local and subjective."],
+    "0.3.x": ["World consequences", "Ecology, disease, sanitation, environmental causality, and the final founder cast came online."],
+    "0.2.x": ["Generations", "Pregnancy, childhood, learning, family continuity, and the local biological calendar made long-term history possible."],
+    "0.1.x": ["Foundations", "The first persistent Retrace world came online with cognition, memory, resources, weather, injury, death, building, and the scheduler."],
+    "Before Retrace": ["Cardinal", "The earlier experiment that proved this idea was worth rebuilding properly."]
+  };
+  return map[version] || ["Release era", ""];
 }
 
 function enhanceChangelog() {
   const h2s = [...content.querySelectorAll("h2")];
   const title = content.querySelector("h1");
-  let insertAfter = title;
-  while (insertAfter.nextElementSibling && insertAfter.nextElementSibling.tagName === "P") {
-    insertAfter = insertAfter.nextElementSibling;
+  let introEnd = title;
+  while (introEnd.nextElementSibling && introEnd.nextElementSibling.tagName === "P") {
+    introEnd = introEnd.nextElementSibling;
   }
 
-  let currentEra = null;
-  let grid = null;
-
   h2s.forEach(h2 => {
-    const nodes = collectSection(h2, ["H2"]);
-    const raw = h2.textContent.trim();
-    const version = raw.split("·")[0].trim();
-    const titleText = raw.split("·").slice(1).join("·").trim() || raw;
-    const era = eraFor(version);
+    const eraNodes = collectSection(h2, ["H2"]);
+    const eraVersion = h2.textContent.trim();
+    const [eraTitle, eraSummary] = getEraInfo(eraVersion);
 
-    if (era !== currentEra) {
-      currentEra = era;
+    const h3s = eraNodes.filter(n => n.nodeType === 1 && n.tagName === "H3");
+    const card = document.createElement("section");
+    card.className = "release-era-card";
 
-      const label = document.createElement("div");
-      label.className = "era-label";
-      label.innerHTML = `<span>${era}</span>`;
-      insertAfter.insertAdjacentElement("afterend", label);
-      insertAfter = label;
+    const button = document.createElement("button");
+    button.className = "release-era-button";
+    button.innerHTML = `
+      <div>
+        <div class="release-era-version">${eraVersion}</div>
+        <h2 class="release-era-title">${eraTitle}</h2>
+        <p class="release-era-summary">${eraSummary}</p>
+      </div>
+      <span class="release-era-chevron"><i class="ph ph-caret-down"></i></span>
+    `;
 
-      grid = document.createElement("div");
-      grid.className = "release-grid";
-      insertAfter.insertAdjacentElement("afterend", grid);
-      insertAfter = grid;
+    const body = document.createElement("div");
+    body.className = "release-era-body";
+
+    if (h3s.length) {
+      h3s.forEach(h3 => {
+        const releaseNodes = collectSection(h3, ["H2", "H3"]);
+        const raw = h3.textContent.trim();
+        const parts = raw.split("·");
+        const version = parts[0].trim();
+        const releaseTitle = parts.slice(1).join("·").trim() || raw;
+        const firstP = releaseNodes.find(n => n.nodeType === 1 && n.tagName === "P");
+
+        const entry = document.createElement("div");
+        entry.className = "release-entry";
+        entry.innerHTML = `
+          <span class="release-entry-version">${version}</span>
+          <h3>${releaseTitle}</h3>
+          <p>${firstP ? firstP.textContent : "Open release notes"}</p>
+        `;
+        entry.addEventListener("click", e => {
+          e.stopPropagation();
+          openModalFromNodes(releaseNodes);
+        });
+        body.appendChild(entry);
+      });
+    } else {
+      const p = eraNodes.find(n => n.nodeType === 1 && n.tagName === "P");
+      const entry = document.createElement("div");
+      entry.className = "release-entry";
+      entry.innerHTML = `<h3>${eraTitle}</h3><p>${p ? p.textContent : eraSummary}</p>`;
+      entry.addEventListener("click", e => {
+        e.stopPropagation();
+        openModalFromNodes(eraNodes);
+      });
+      body.appendChild(entry);
     }
 
-    const summaryNode = nodes.find(n => n.nodeType === 1 && n.tagName === "P");
-    const tile = document.createElement("button");
-    tile.className = "release-tile";
-    tile.innerHTML = `
-      <div class="release-topline">
-        <span class="release-version">${version}</span>
-        <span class="release-arrow"><i class="ph ph-arrow-up-right"></i></span>
-      </div>
-      <h3 class="release-title">${titleText}</h3>
-      <p class="release-summary">${summaryNode ? summaryNode.textContent : "Open release notes"}</p>
-    `;
-    tile.addEventListener("click", () => openModalFromNodes(nodes));
-    grid.appendChild(tile);
+    button.addEventListener("click", () => {
+      const wasOpen = card.classList.contains("open");
+      document.querySelectorAll(".release-era-card.open").forEach(el => {
+        if (el !== card) el.classList.remove("open");
+      });
+      card.classList.toggle("open", !wasOpen);
+      if (!wasOpen) {
+        gsap.fromTo(body, { opacity: 0, y: -4 }, { opacity: 1, y: 0, duration: .22 });
+      }
+    });
 
-    nodes.forEach(n => n.remove());
+    card.appendChild(button);
+    card.appendChild(body);
+    introEnd.insertAdjacentElement("afterend", card);
+    introEnd = card;
+
+    eraNodes.forEach(n => n.remove());
   });
-}
-
-function enhanceDevlog() {
-  const run = [...content.querySelectorAll("h2")].find(h => h.textContent.includes("Run 001"));
-  if (!run) return;
-
-  const nodes = collectSection(run, ["H2"]);
-  const card = document.createElement("div");
-  card.className = "story-card";
-  nodes.forEach(n => card.appendChild(n.cloneNode(true)));
-  run.insertAdjacentElement("beforebegin", card);
-  nodes.forEach(n => n.remove());
-}
-
-function enhanceView(file) {
-  content.dataset.view = routeFor(file);
-  if (file === "README.md") enhanceOverview();
-  if (file === "FOUNDERS.md") enhanceFounders();
-  if (file === "CHANGELOG.md") enhanceChangelog();
-  if (file === "DEVLOG.md") enhanceDevlog();
 }
 
 function buildToc() {
   toc.innerHTML = "";
-  const headings = [...content.querySelectorAll("h2")];
-
+  const headings = [...content.querySelectorAll(":scope > h2")];
   headings.forEach(heading => {
-    const id = heading.id || slugify(heading.textContent);
-    heading.id = id;
-    const link = document.createElement("a");
-    link.href = `#${id}`;
-    link.textContent = heading.textContent;
-    toc.appendChild(link);
+    const a = document.createElement("a");
+    a.href = "javascript:void(0)";
+    a.textContent = heading.textContent;
+    a.addEventListener("click", () => {
+      heading.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    toc.appendChild(a);
   });
 }
 
@@ -289,25 +230,20 @@ async function loadDoc(file, push = true) {
     if (!response.ok) throw new Error(`could not load ${file}`);
 
     content.innerHTML = marked.parse(await response.text());
-    enhanceView(file);
+    content.dataset.view = routeFor(file);
+
+    if (file === "FOUNDERS.md") enhanceFounders();
+    if (file === "CHANGELOG.md") enhanceChangelog();
+
     buildToc();
 
     if (push) history.pushState({ file }, "", `#${routeFor(file)}`);
 
     gsap.fromTo(
       content.children,
-      { opacity: 0, y: 10 },
-      { opacity: 1, y: 0, duration: .38, stagger: .018, ease: "power2.out" }
+      { opacity: 0, y: 8 },
+      { opacity: 1, y: 0, duration: .32, stagger: .016, ease: "power2.out" }
     );
-
-    gsap.from(".founder-tile, .release-tile, .story-card, .problem-card", {
-      opacity: 0,
-      y: 10,
-      duration: .32,
-      stagger: .035,
-      delay: .08,
-      ease: "power2.out"
-    });
 
     const section = document.querySelector(".section-shell");
     window.scrollTo({ top: section.offsetTop - 70, behavior: "smooth" });
@@ -338,8 +274,8 @@ window.addEventListener("popstate", () => loadDoc(fileForRoute(), false));
 
 loadDoc(fileForRoute(), false);
 
-gsap.from(".hero-mark", { opacity: 0, scale: .92, duration: .45 });
-gsap.from(".hero .eyebrow", { opacity: 0, y: 7, duration: .35, delay: .06 });
-gsap.from(".hero h1", { opacity: 0, y: 16, duration: .5, delay: .1, ease: "power3.out" });
-gsap.from(".hero-copy", { opacity: 0, y: 10, duration: .38, delay: .18 });
-gsap.from(".hero-actions", { opacity: 0, y: 8, duration: .35, delay: .24 });
+gsap.from(".hero-brandline", { opacity: 0, y: 6, duration: .3 });
+gsap.from(".hero h1", { opacity: 0, y: 14, duration: .5, delay: .05, ease: "power3.out" });
+gsap.from(".hero-copy", { opacity: 0, y: 10, duration: .38, delay: .12 });
+gsap.from(".hero-actions", { opacity: 0, y: 8, duration: .34, delay: .18 });
+gsap.from(".hero-facts > div", { opacity: 0, y: 6, duration: .3, stagger: .05, delay: .24 });

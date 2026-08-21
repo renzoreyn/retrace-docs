@@ -1,152 +1,114 @@
 # Changelog
 
-The short version of how Retrace stopped being a weird little experiment and slowly became a world capable of ruining somebody's entire bloodline.
+The public changelog is grouped by era so normal people do not have to scroll through twenty tiny version headings just to figure out what changed.
 
-## 0.5.3 · Engine room cleanup
+## 0.5.x
 
-The giant resolver finally got split into real movement, material, technology, social, and fallback handlers.
+Technology stopped being abstract, the simulation got a proper black box recorder, and the engine itself finally got cleaned up enough that adding more systems should not be a maintenance crime.
 
-Provider retries got safer.
+### 0.5.3 · Resolver and runtime cleanup
 
-Migration errors stopped getting quietly eaten.
+The giant action resolver was finally split into real movement, material, technology, social, and fallback handlers. Provider retries are safer, migration failures stop pretending they did not happen, and unknown model cost is tracked honestly instead of being replaced with a made-up number.
 
-Fake cost estimates got thrown in the bin.
+**Why it matters:** future systems can now be added without routing everything through one thousand lines of branching chaos.
 
-**Why it matters**
+### 0.5.2 · Auditability and run export
 
-Future systems can now be added without touching a thousand-line branching monster every time.
+Added proper run exports, yearly snapshots, causal event links, cognition history, belief history, social history, ecology history, technology lineage, and anomaly checks.
 
-## 0.5.2 · Black box recorder
+**Why it matters:** if somebody makes a catastrophic decision forty years into a run, I can actually reconstruct how they got there instead of digging through raw database tables like an archaeologist.
 
-Added run exports, yearly snapshots, causal event links, cognition history, belief history, social history, ecology history, technology lineage, and anomaly checks.
+### 0.5.1 · Material causality
 
-**Why it matters**
+Crafted tools now use the exact material somebody actually gathered. Local stone, wood, and binding sources can produce genuinely different physical results.
 
-When somebody makes a terrible decision in Year 38, I can actually reconstruct why.
+**Why it matters:** the world finally keeps track of what an object is really made from all the way through crafting, use, copying, and technological descent.
 
-## 0.5.1 · Materials stopped lying
+### 0.5.0 · Technology lineage
 
-Crafted tools now use the exact material somebody actually gathered.
+Added material properties, tool wear, maintenance, experimentation, failed attempts, design lineage, teaching, imperfect copying, reverse engineering, technology loss, and rediscovery.
 
-Different local stones, woods, and bindings can produce genuinely different tools.
+**Why it matters:** there is no tech tree. A technology only survives if people keep the knowledge alive.
 
-**Why it matters**
+## 0.4.x
 
-The physical world finally remembers what things are actually made from.
+This era was mostly about making social life local, subjective, and capable of being wrong without the database quietly correcting everyone.
 
-## 0.5.0 · Technology became real
+### 0.4.3 · Social boundary cleanup
 
-Added materials, tools, durability, repair, experimentation, failed attempts, teaching, copying, reverse engineering, and design lineage.
+Remote promise outcomes no longer change trust for people who never heard about them. Borrowing, returns, influence, apologies, and childhood norm learning now depend on actual observation and transmission.
 
-Technology can improve.
+### 0.4.2 · Subjective social meaning
 
-It can split.
+People can disagree about possession, promises, missing objects, and social expectations without the simulation forcing one shared interpretation into everybody's head.
 
-It can disappear.
+### 0.4.1 · Social causality cleanup
 
-It can come back.
+Promises, permission, possession, and influence became structured enough to track without turning into hardcoded laws.
 
-**Why it matters**
-
-There is no tech tree. Knowledge survives only if people keep it alive.
-
-## 0.4.3 · No more psychic social updates
-
-Remote promise outcomes, influence, possession disputes, apologies, and child norm learning became properly local.
-
-**Why it matters**
-
-People only react to things they actually know happened.
-
-## 0.4.2 · Social reality became subjective
-
-People can disagree about who owns something, what a promise meant, or what happened to a missing object.
-
-**Why it matters**
-
-Objective truth and social belief are not the same thing.
-
-## 0.4.1 · Promises stopped being vibes
-
-Promises, permission, and possession became structured enough to track without turning them into hardcoded laws.
-
-## 0.4.0 · People became a society
+### 0.4.0 · Settlement and social emergence
 
 Added habitation, promises, requests, shared plans, routines, influence, conflict, deception, hearsay, and social memory.
 
-**Why it matters**
+**Why it matters:** camps, norms, leadership, and ownership can start appearing from repeated behavior instead of being spawned by a game system.
 
-Camps, leaders, norms, and ownership can emerge without the engine declaring them into existence.
+## 0.3.x
 
-## 0.3.2 · The five founders became canon
+This is where the environment stopped being background scenery and started producing consequences that could follow people for days.
 
-Natasha, Daniel, Elena, Mikhail, and Sofia got proper identities, Earth memories, skills, and pre-world history.
+### 0.3.2 · Canonical founders
 
-They remember Earth.
+Natasha, Daniel, Elena, Mikhail, and Sofia got proper identities, Earth memories, practiced skills, and pre-world history.
 
-They do not know the new world.
+### 0.3.1 · Environmental causality
 
-## 0.3.1 · The environment stopped cheating
+Carried water keeps the contamination of the actual batch. Wildlife tracks prey population. Wounds can become infected. Repairs consume real material.
 
-Water keeps the contamination of the actual batch.
+### 0.3.0 · Ecology, spoilage, sanitation, and disease
 
-Wildlife tracks real prey.
+Added resource pressure, food spoilage, preservation, waste, contaminated water, hygiene, illness, infection, remains, burial, and seasonal recovery.
 
-Wounds can infect.
+**Why it matters:** bad survival decisions can now take a while to come back and ruin somebody's week.
 
-Repairs cost real material.
+## 0.2.x
 
-A surprising number of things stopped being suspiciously convenient.
+Retrace became capable of outliving the founders.
 
-## 0.3.0 · The world learned consequences
+### 0.2.3 · Local calendar
 
-Added spoilage, preservation, waste, contaminated water, hygiene, disease, infection, remains, burial, resource pressure, and seasonal recovery.
+The world now uses a 96-day biological year with four 24-day seasons. Aging, pregnancy, childhood, and recovery all run on the same local clock.
 
-**Why it matters**
+### 0.2.2 · Generational integrity
 
-Survival mistakes can now take days to come back and ruin your week.
+Children do not inherit place names, technology, beliefs, memories, or distant events. They have to actually learn them.
 
-## 0.2.3 · Time became local
+### 0.2.1 · Childhood and caregiving
 
-Retrace now uses a 96-day local year with four 24-day seasons.
+Added infant needs, attachment, caregiving, age-specific cognition, postpartum recovery, birth complications, naming, and orphaning.
 
-Pregnancy, aging, childhood, and recovery all run on that clock.
-
-## 0.2.2 · Knowledge stopped teleporting through families
-
-Children do not inherit place names, technology, beliefs, or memories.
-
-They have to learn them.
-
-## 0.2.1 · Childhood stopped being spawnAgent()
-
-Added infant needs, caregiving, attachment, age-specific cognition, postpartum recovery, birth complications, and orphaning.
-
-## 0.2.0 · Generations became possible
+### 0.2.0 · Generations
 
 Added aging, fertility, pregnancy, birth, childhood, family relationships, teaching, practice, and generational knowledge transfer.
 
-**Why it matters**
+**Why it matters:** history can continue after every original founder is dead.
 
-The simulation can keep going after the original five are dead.
+## 0.1.x
 
-## 0.1.0 · The world exists
+The first proper Retrace world came online.
 
-Added the persistent world, autonomous cognition, memory, beliefs, resources, weather, injuries, death, routes, building, crafting, conversations, stockpiles, fire, and the event scheduler.
+### 0.1.0 · Foundations
 
-This is where the rule became permanent:
+Added persistent world state, autonomous cognition, memory, beliefs, resources, weather, injuries, death, routes, building, crafting, conversations, stockpiles, fire, and the event scheduler.
+
+This is where the core rule became permanent:
 
 ```text
 AI chooses intent.
 The world resolves reality.
 ```
 
-## Before Retrace · Cardinal
+## Before Retrace
 
-Cardinal came first.
+Cardinal was the original experiment. It already had autonomous agents, ecology, memory, survival, and a large procedural world, but it was not strict enough about causality, subjective knowledge, or long-term history.
 
-It had autonomous agents, memory, ecology, survival, and a big procedural world.
-
-It also had enough rough edges to convince me to rebuild the whole idea properly.
-
-Retrace is that successor.
+Retrace is the rebuild that came out of those lessons.

@@ -1,202 +1,88 @@
 # Retrace
 
-## The beginning
+Retrace is a civilization simulation built around five ordinary people who wake up in a world they know nothing about.
 
-Five people wake up somewhere that is very much not Earth.
+They still remember Earth, their jobs, their families, the flight they were on, and all the boring normal knowledge a real person would carry with them. What they do not get is a survival manual for the new world. Nobody knows which water is safe, which plants are useful, where anything is, or what the weather is about to do.
 
-They remember their names.
+From there, I mostly get out of the way.
 
-They remember work, family, airports, coffee, rent, bad sleep, and all the normal little things that made up their old lives.
+The AI controls what each person wants to try. The simulation controls what actually happens. If someone confidently decides a berry looks edible, reality does not politely rewrite itself to agree with them.
 
-They do not remember how they got here.
+That gap between what people believe and what the world actually is is basically the entire point.
 
-More importantly, they know absolutely fuck all about where "here" is.
+## How it works
 
-No map.
-
-No safe-water list.
-
-No survival wiki sitting in their heads.
-
-No invisible narrator telling them what the berries do.
-
-And that is where I stop writing the story.
-
-## I build the world. They deal with it.
-
-The five people are AI-driven.
-
-The world is not.
-
-They decide what they want to try.
-
-The simulation decides whether reality agrees.
-
-If somebody thinks a berry is safe, the berry does not magically become safe because an AI said so.
-
-If somebody lies, nobody gets a database notification saying:
-
-`Daniel lied.`
-
-If somebody invents something useful and dies before teaching it, that knowledge can just disappear.
-
-That separation is the whole project.
-
-## The loop
-
-### 01 · They notice something
-
-A sound. Hunger. Smoke. Somebody looking suspicious. A weird plant. A broken tool. A person who did not come back.
-
-### 02 · They decide what to do
-
-The model chooses intent based on what that person actually knows, remembers, believes, wants, fears, and misunderstands.
-
-### 03 · Reality answers
-
-The deterministic world resolves the action.
-
-Sometimes it works.
-
-Sometimes it fails.
-
-Sometimes it works badly enough that failing would have been nicer.
-
-### 04 · They live with it
-
-They remember.
-
-They learn.
-
-They blame somebody.
-
-They teach somebody else.
-
-They get it wrong.
-
-And history keeps moving.
-
-## What can go wrong?
-
-### They can be confidently wrong
-
-An agent can believe unsafe water is fine.
-
-Reality does not care.
-
-### Knowledge can die
-
-If the only person who knows how to make a tool dies before teaching it, the technology can disappear.
-
-### History can split
-
-Two groups can live through the same event and slowly end up telling completely different versions of what happened.
-
-### Children know nothing for free
-
-They inherit biology.
-
-Not memories.
-
-Not technology.
-
-Not place names.
-
-Not a fucking wiki.
-
-### The world remembers too
-
-Resources get depleted.
-
-Water gets contaminated.
-
-Food rots.
-
-Bodies remain.
-
-Structures decay.
-
-Bad decisions leave scars even after the people who made them are dead.
-
-## What exists already?
-
-Retrace currently simulates:
-
-- survival needs, injury, illness, recovery, aging, and death
-- pregnancy, birth, infants, children, caregiving, and generations
-- weather, seasons, ecology, wildlife pressure, and resource depletion
-- food spoilage, preservation, sanitation, dirty water, and infection
-- friendships, distrust, promises, gossip, lying, conflict, and apologies
-- subjective ownership, permission, influence, and social expectations
-- camps and settlements that form because people actually keep living there
-- physical materials with local variation
-- tools, wear, repair, experiments, failed copies, teaching, and technological lineage
-- knowledge that can split between isolated groups
-- observer logs that let me reconstruct what the hell happened decades later
-
-## Things I refuse to fake
-
-There is no:
+Retrace runs on a pretty simple rule:
 
 ```text
-population > 20
+person decides what to try
+        ↓
+the world resolves it
+        ↓
+they experience the result
+        ↓
+memory, belief, trust, knowledge, and consequences change
+```
+
+The interesting part is everything that starts happening after that loop runs for years.
+
+Somebody can learn something useful and teach it badly. A child can grow up hearing a completely wrong story about the founders. Two settlements can split apart and slowly disagree about the same history. A useful technique can disappear because the only person who knew it died before passing it on.
+
+None of that needs a scripted storyline.
+
+## What the world already supports
+
+Retrace already has enough systems that the five founders are not just standing around waiting for chat prompts.
+
+There is hunger, thirst, fatigue, injury, illness, hygiene, aging, pregnancy, birth, childhood, caregiving, death, weather, seasonal ecology, food spoilage, contaminated water, resource depletion, settlement formation, social trust, arguments, promises, gossip, ownership expectations, tools, crafting, experimentation, repairs, technology lineage, and knowledge loss.
+
+Children do not inherit a copy of their parents' brains. They learn by watching, helping, being taught, practicing, and occasionally getting things wrong.
+
+Tools are also physical rather than just labels. Different stone, wood, or binding materials can produce different results, and those differences can survive through copied designs and later generations.
+
+## What I am deliberately not hardcoding
+
+I do not want Retrace doing stuff like:
+
+```text
+population reached 20
 government unlocked
 ```
 
-There is no:
+or:
 
 ```text
-somebody invented tool
-everyone now knows tool
+somebody invented a tool
+everyone now knows it
 ```
 
-There is no:
+or:
 
 ```text
 child born
-child inherits database
+child automatically knows family history
 ```
 
-If something is social, cultural, historical, or technological, the people have to actually make it happen.
+If a government-like structure ever appears, people need to actually behave in a way that produces one. If a religion appears, it needs to come from belief, ritual, memory, fear, misunderstanding, tradition, or whatever else the people build themselves. If a tool becomes common, somebody had to teach it or somebody else had to figure it out.
 
-That includes mistakes.
+Basically, I am trying very hard not to fake the interesting part.
 
-Especially mistakes.
+## Why Cardinal became Retrace
 
-## Cardinal came first
+Cardinal was the first version of this experiment.
 
-Cardinal was the first serious attempt at this experiment.
+It already had autonomous agents, a large procedural world, ecology, memory, resources, and survival. It also made it painfully obvious where the architecture was cheating. Knowledge blurred together too easily, causality was not strict enough, and long-term history was hard to trust.
 
-Autonomous agents. Procedural world. Ecology. Memory. Survival.
+One of the early runs almost starved everybody immediately, which was honestly useful. It proved that the world could produce consequences, and also that I wanted to rebuild the whole thing with much stricter rules.
 
-One of the early runs nearly starved everybody to death immediately.
+Cardinal asked whether autonomous agents could survive in a simulated world.
 
-Useful failure.
+Retrace is asking what happens after survival stops being the only interesting problem.
 
-It proved the idea was worth rebuilding properly.
-
-Cardinal asked:
-
-> Can autonomous agents survive in a simulated world?
-
-Retrace asks:
-
-> If the world never bends reality for them, what kind of history do they make anyway?
-
-## Next
+## What comes next
 
 The next major system is externalized knowledge.
 
-Markings.
+That means physical markings, maps, records, symbols, copying, and eventually literacy. Once that exists, information can survive outside a person's head, which means future generations can inherit records they understand, misunderstand, copy badly, preserve carefully, or eventually forget how to read at all.
 
-Maps.
-
-Records.
-
-Symbols.
-
-Eventually literacy.
-
-Basically, the moment knowledge can survive after the person who knew it is dead.
-
-That is where this starts getting really fucking interesting.
+That is probably the point where Retrace starts becoming less of a survival sim and more of an actual history machine.

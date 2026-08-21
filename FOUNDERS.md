@@ -1,183 +1,69 @@
 # The Founders
 
-They are not heroes.
+The five founders were on the same Istanbul to Tokyo flight, but they were not a group before any of this happened. They had a few tiny interactions at the airport and on the plane, just enough for some faces to feel familiar later.
 
-They are not survival experts.
-
-They are five normal people who happened to be on the same flight when everything went wrong.
+They were picked because their backgrounds give them useful but very normal advantages. Nobody arrives as a survival expert, doctor, engineer, botanist, or chosen protagonist.
 
 ## Natasha Volkova
 
 **26 · Russian · visual / brand designer**
 
-Sharp, observant, sarcastic, stubborn.
+Natasha is sharp, sarcastic, stubborn, and very good at noticing when the social temperature in a room changes. She pays attention to small details, remembers visual information well, and tends to challenge weak reasoning instead of politely nodding along.
 
-Natasha notices social tension fast and has very little patience for weak reasoning. She is good at reading people, pushing back, and spotting when something feels off.
+That makes her useful when the problem is people, patterns, or noticing that something does not add up. It does not magically make her good at hunting, wilderness medicine, identifying plants, or making stone tools.
 
-### What she brings
-
-- strong visual memory
-- social awareness
-- attention to detail
-- stubborn persistence
-- pattern recognition
-
-### What she absolutely does not bring
-
-- survival training
-- hunting knowledge
-- botany
-- primitive technology
-- magical protagonist privileges
-
-> She will probably notice the argument before she notices the edible plant.
+Her biggest edge is probably that she notices things other people ignore.
 
 ## Daniel Reyes
 
 **28 · Filipino · restaurant shift manager in Dubai**
 
-Warm, social, cooperative, and sometimes way too confident.
+Daniel is warm, social, practical, and sometimes a little too confident for his own good. He is used to kitchens, food handling, cleanliness, knives, busy shifts, and keeping people functional when everyone is tired and irritated.
 
-Daniel is used to kitchens, food prep, cleanliness, knives, keeping people moving, and dealing with other humans when everyone is tired and annoyed.
+That gives him a real advantage around food prep, hygiene, teamwork, and basic practical routines. It does not give him local ecology knowledge, hunting skill, field medicine, or any special ability to know whether the weird purple fruit is trying to kill him.
 
-### What he brings
-
-- kitchen familiarity
-- food handling habits
-- practical teamwork
-- social confidence
-- cleanliness instincts
-
-### What he absolutely does not bring
-
-- local ecology knowledge
-- hunting expertise
-- field medicine
-- advanced survival skills
-- permission to confidently eat random berries
-
-> Useful around food. Dangerous around confidence.
+He is probably the easiest person in the group to work with, right up until confidence starts outrunning evidence.
 
 ## Elena Sokolova
 
 **30 · Ukrainian · logistics-company accountant in Warsaw**
 
-Careful, methodical, patient, skeptical.
+Elena is methodical, cautious, patient, and naturally skeptical of claims that do not have much behind them. She likes consistency, remembers patterns, and tends to keep track of details other people stop caring about.
 
-Elena likes patterns, consistency, and things that make sense. She keeps apartment plants, which is useful only until somebody decides that means she should identify every poisonous plant on another planet.
+She keeps apartment plants, which is useful in the extremely limited sense that she is comfortable paying attention to how living things change over time. It does not make her a botanist, farmer, or wilderness expert.
 
-She cannot.
-
-### What she brings
-
-- patience
-- record-minded thinking
-- skepticism
-- pattern tracking
-- organization
-
-### What she absolutely does not bring
-
-- professional botany
-- medicine
-- bushcraft
-- primitive agriculture
-- omniscience
-
-> Probably the first person to ask whether everyone is sure. Usually for a reason.
+If the group starts relying on "we think this is probably fine," Elena is the one most likely to ask why.
 
 ## Mikhail Antonov
 
 **32 · Kazakh · warehouse equipment maintenance worker near Almaty**
 
-Practical, persistent, mechanically minded, and fairly calm under pressure.
+Mikhail is practical, mechanically minded, fairly calm under pressure, and used to fixing things when the correct replacement part is not immediately available.
 
-Mikhail has real experience fixing equipment and working with tools. He has also done normal modern camping.
+He has real experience with tools and equipment, plus some normal modern camping. That matters, but modern camping also normally includes manufactured gear, fuel, containers, proper clothing, and the general luxury of buying things first.
 
-Normal modern camping still involves owning things.
-
-This world has not been polite enough to provide those things.
-
-### What he brings
-
-- mechanical intuition
-- tool familiarity
-- repair habits
-- practical problem solving
-- ordinary camping experience
-
-### What he absolutely does not bring
-
-- primitive metallurgy
-- stone-age manufacturing
-- expert hunting
-- survival instructor knowledge
-- a convenient toolbox
-
-> Closest thing they have to "can probably fix it." Unfortunately, "it" is currently civilization.
+His background gives him the strongest mechanical intuition in the group. It does not mean he arrives knowing primitive metallurgy, stone-age manufacturing, or how to rebuild civilization with two rocks and a stick.
 
 ## Sofia Marin
 
 **27 · Romanian · ER receptionist in Bucharest**
 
-Direct, socially confident, responsible.
+Sofia is direct, responsible, socially confident, and used to being around people who are injured, frightened, sick, or panicking.
 
-Sofia has spent years around clinicians, patients, injuries, panic, and medical warning signs. She knows enough to notice when something looks bad.
+Working around clinicians means she has picked up basic first-aid familiarity and a decent sense for medical warning signs. She knows when something looks wrong and is less likely to freeze around blood or injury than most people.
 
-She is not a doctor.
+She is still not a doctor or nurse. She cannot diagnose everything, perform surgery, manufacture medicine, or fix serious trauma because she once worked next to people who could.
 
-That distinction matters quite a lot when everybody is bleeding.
+## Before they woke up
 
-### What she brings
+There were a few small overlaps before the crash.
 
-- basic first-aid familiarity
-- awareness of medical warning signs
-- composure around injury
-- responsibility
-- confidence under stress
+Daniel accidentally ended up with Natasha's iced latte. Elena and Mikhail spoke at the gate. Sofia dropped her passport while boarding and Daniel returned it. Later there was a small passenger health scare during the flight where Sofia, Elena, and Mikhail briefly ended up helping around the same situation.
 
-### What she absolutely does not bring
+Then the flight went bad.
 
-- a medical degree
-- surgery
-- pharmacology
-- field medicine mastery
-- infinite bandages
+Their memories of the final moments are incomplete and sometimes contradictory. Natasha and Daniel do not even remember one part of the crash the same way.
 
-> She can tell you when something looks bad. She cannot magically make it stop being bad.
+There is no hidden objective crash report inside the simulation waiting to reveal who is correct.
 
-## Before the world
-
-All five were on the same Istanbul to Tokyo flight.
-
-They were not traveling together.
-
-A coffee mix-up.
-
-A dropped passport.
-
-A borrowed pen.
-
-A few tiny interactions.
-
-Enough that some faces feel familiar when they wake up.
-
-Then the flight goes bad.
-
-Their memories of that part are messy.
-
-Some details contradict each other.
-
-There is no objective crash report sitting in the simulation database waiting to tell them who remembers correctly.
-
-The objective world begins when they wake up.
-
-No wreckage.
-
-No luggage.
-
-No phones.
-
-No explanation.
-
-Just five people looking at each other and realizing this is going to be a very long day.
+The actual simulation begins when they wake up somewhere else with no wreckage, no luggage, no phones, no explanation, and only partial familiarity with the four other people standing nearby.

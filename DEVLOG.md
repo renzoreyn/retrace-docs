@@ -1,31 +1,15 @@
 # Devlog
 
-This is where the simulation gets to embarrass me publicly.
+This section starts when the first proper long-running simulation starts.
 
-Not feature notes.
+The changelog is about what I changed in the engine. The devlog is about what the people inside the engine actually did with it.
 
-Not patch notes.
-
-Results.
+I want to use this for things like the first settlement, the first serious argument, the first child, the first technology nobody expected, the first useful idea that disappeared because nobody taught it properly, and the point where two communities start remembering the same history differently.
 
 ## Run 001
 
 **Status: not started yet**
 
-When the first proper long-running world begins, this page will track the actual story that comes out of it.
+Once the first serious run begins, this becomes the public record of whatever happens.
 
-Things I want to record:
-
-- who survives the first week
-- who absolutely should not have survived
-- the first settlement
-- the first serious argument
-- the first child
-- the first useful technology
-- the first technology everyone forgets
-- the first time two groups remember the same event differently
-- who becomes influential without ever being called a leader
-- what they believe happened versus what objectively happened
-- whatever weird little culture these idiots accidentally invent
-
-> I build the rules. This is where I write down what they did with them.
+I am especially interested in comparing what people eventually believe happened with what the observer log says actually happened, because that is probably where the funniest and most interesting historical drift will show up.
